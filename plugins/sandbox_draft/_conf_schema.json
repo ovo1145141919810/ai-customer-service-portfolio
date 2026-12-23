@@ -1,0 +1,12 @@
+{
+  "provider_id": {
+    "description": "AstrBot chat provider ID for the existing MiniMax-M3 connection",
+    "type": "string",
+    "default": ""
+  },
+  "persona_id": {
+    "description": "AstrBot persona ID for the approved Sandbox support instructions",
+    "type": "string",
+    "default": ""
+  }
+}

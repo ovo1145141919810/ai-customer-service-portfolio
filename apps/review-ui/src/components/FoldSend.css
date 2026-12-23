@@ -1,0 +1,66 @@
+.manual-composer-footer button.primary-button.fold-send {
+  --fold-ease:cubic-bezier(.22,1,.36,1);
+  position:relative; isolation:isolate; display:inline-flex; align-items:center; justify-content:center;
+  width:clamp(122px,16cqi,166px); max-width:100%; height:46px; padding:0 10px;
+  background:transparent; color:#fafafa; border:0; border-radius:15px; outline-offset:2px;
+  font:600 15px/1.3 "Segoe UI","Microsoft YaHei UI",sans-serif; cursor:pointer; touch-action:manipulation;
+  transition:transform .18s var(--fold-ease);
+}
+.fold-send__surface {
+  position:absolute; inset-block:0; width:100%; z-index:-1; border-radius:inherit; background:#242426;
+  box-shadow:0 2px 4px #31122215; transition:width .32s var(--fold-ease), background-color .18s;
+}
+.fold-send__tile { width:22px; height:22px; flex:none; position:relative; perspective:160px; }
+.fold-send svg {
+  position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:none;
+  stroke:currentColor; stroke-linecap:round; stroke-linejoin:round;
+}
+.fold-send__label { padding-left:9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fold-send > span { pointer-events:none; }
+.manual-composer-footer button.fold-send:disabled { cursor:not-allowed; opacity:1; }
+.manual-composer-footer button.fold-send[data-state=ready]:disabled { color:#71636a; }
+.fold-send[data-state=ready]:disabled .fold-send__surface { background:#f3eff0; box-shadow:inset 0 0 0 1px #ded5d8; }
+.fold-send:enabled:hover .fold-send__surface { background:#3a2630; }
+.fold-send:enabled:active { transform:scale(.965); }
+.manual-composer-footer button.fold-send[aria-busy=true] { cursor:progress; }
+.fold-send[aria-busy=true] .fold-send__surface { width:56px; border-radius:18px; }
+.fold-send[aria-busy=true] .fold-send__wing { d:path("M4 9 Q2 7 5 7.4 L29 11 Q31 11.4 29 13 L9 27 Q7 28 8 26 L11 16 Q11.2 15.4 10.5 15 Z"); }
+.fold-send[aria-busy=true] .fold-send__crease { d:path("M11 15.5 L29 12"); }
+.fold-send[aria-busy=true] .fold-send__tail { d:path("M11 15.5 L16 22 L17 14.5"); }
+.fold-send[data-state=done] svg { color:#8cd8b6; stroke-width:2.6; }
+.fold-send:is([data-state=error],[data-state=unknown]) svg { color:#f29b91; }
+@container (max-width:760px) {
+  .manual-composer-footer button.primary-button.fold-send { height:40px; width:116px; border-radius:12px; font-size:14px; }
+  .fold-send__tile { width:20px; height:20px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .fold-send[data-state=fold] .fold-send__paper { animation:paper-fold .48s ease-in-out; }
+  .fold-send[data-state=fold] .fold-send__wing { animation:fold-wing .48s ease-in-out; }
+  .fold-send[data-state=fold] .fold-send__crease { animation:fold-crease .48s ease-in-out; }
+  .fold-send[data-state=fold] .fold-send__tail { animation:fold-tail .48s ease-in-out; }
+  .fold-send[data-state=wait] .fold-send__paper { animation:paper-wait 1.15s ease-in-out infinite; }
+  .fold-send[data-state=fly] .fold-send__paper { animation:paper-flight .57s ease-in forwards; }
+  .fold-send__trail { stroke-dasharray:.25 1; stroke-width:1.8; animation:paper-trail .57s ease-in forwards; }
+  .fold-send[data-state=done] path { stroke-dasharray:1; animation:paper-check .32s var(--fold-ease); }
+  .fold-send__label { animation:send-caption .24s var(--fold-ease); }
+}
+@keyframes fold-wing {
+  from { d:path("M4 12 Q2 11 4 10.4 L26 3.8 Q29 3 28 6 L21 28 Q20.4 30 19.3 28 L14 18 Q13.8 17.5 13.2 17.2 Z"); }
+  50% { d:path("M4 11 Q2 10 4 10 L28 9 Q30 9 28 11 L9 23 Q7 24 8 22 L12 16 Q12.5 15 11 14.5 Z"); }
+}
+@keyframes fold-crease { from { d:path("M14 18 L27.5 4.5"); } 50% { d:path("M12 15 L28 10"); } }
+@keyframes fold-tail { from { d:path("M14 18 L14 18 L14 18"); opacity:0; } 50% { d:path("M12 15 L9 22 L15 18"); } }
+@keyframes paper-fold { 50% { transform:rotate(-16deg) rotateX(58deg) rotateY(20deg) scale(.86); } }
+@keyframes paper-wait { 50% { transform:translateY(-2px) rotate(-4deg); } }
+@keyframes paper-flight {
+  18% { transform:translate(-6px,2px) rotate(6deg) rotateX(23deg) scale(.94); }
+  46% { transform:translate(9px,-5px) rotate(-6deg) scale(1.1); }
+  74% { transform:translate(32px,-32px) rotate(-23deg) rotateX(-24deg) scale(.94); opacity:.92; }
+  to { transform:translate(56px,-74px) rotate(-43deg) rotateX(-55deg) scale(.55); opacity:0; }
+}
+@keyframes paper-trail { from { stroke-dashoffset:.25; opacity:0; } 45% { opacity:.55; } to { stroke-dashoffset:-1; opacity:0; } }
+@keyframes paper-check { from { stroke-dashoffset:1; } }
+@keyframes send-caption { from { transform:translateY(4px); opacity:0; } }
+@media (forced-colors:active) {
+  .manual-composer-footer button.primary-button.fold-send { border:1px solid ButtonText; color:ButtonText; }
+}
